@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Video landing page with token system">
+    <meta name="theme-color" content="#FD2C55">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="TitsTok">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>TitsTok - Video for Tokens</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./img/icons/icon.jpg">
+    <link rel="apple-touch-icon" sizes="192x192" href="./img/icons/icon.jpg">
+    <link rel="apple-touch-icon" sizes="512x512" href="./img/icons/icon.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app">
+        <section class="screen active" id="loading">
+            <div class="loading-container">
+                <div class="loading-content">
+                    <div class="loading-logo-wrapper">
+                        <img src="img/logo.png" alt="TitsTok" class="loading-logo">
+                        <div class="logo-glow"></div>
+                    </div>
+                    <div class="spinner-wrapper">
+                        <div class="spinner">
+                            <div class="spinner-inner"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="screen" id="popup">
+            <div class="popup-container">
+                <div class="popup-content">
+                    <h1 class="popup-title">WELCOME!</h1>
+                    <p class="popup-text">
+                        You received<br>
+                        a <span class="popup-text-accent">BONUS</span> for your<br>
+                        activity!
+                    </p>
+                    <div class="coins-display">
+                        <div class="coins-icon">
+                            <img src="img/icons/coinsIcon.svg" alt="Coins" class="coins-img">
+                        </div>
+                        <span class="coins-value" id="popupCoins">50 COINS</span>
+                    </div>
+                    <button class="btn-primary" id="letsGoBtn">LET'S GO</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="screen" id="main">
+            <div class="main-container">
+                <div id="lowBalanceModal" class="modal-overlay">
+                    <div class="modal-content">
+                        <div class="modal-icon">
+                            <img src="img/icons/coinsIcon.svg" alt="Coins" class="modal-coins-icon">
+                        </div>
+                        <h2 class="modal-title">Insufficient Balance</h2>
+                        <p class="modal-text">You need <span class="modal-accent">50 COINS</span> to watch this video.</p>
+                        <p class="modal-subtext">Please top up your balance to continue.</p>
+                        <button class="modal-btn" id="closeModalBtn">Got it</button>
+                    </div>
+                </div>
+                <div class="logo">
+                    <img src="img/logo.png" alt="TitsTok" class="logo-img">
+                </div>
+                <div class="main-content">
+                    <p class="main-text">4 videos for you</p>
+                    <p class="main-text">ENJOY the GIFT from our users!</p>
+                    <p class="balance-text">
+                        Your BALANCE:
+                        <span class="balance-coins"><span id="balanceCoins">50</span> COINS</span>
+                    </p>
+                    <div class="videos-grid">
+                        <div class="video-card" data-video="1">
+                            <div class="video-preview">
+                                <img src="img/preview1.png" alt="Video 1">
+                            </div>
+                            <div class="video-overlay">
+                                <div class="video-overlay-inner">
+                                    <span class="watch-label">WATCH NOW FOR</span>
+                                    <button class="video-price-btn" type="button">
+                                        <span class="video-price-value">50</span>
+                                        <img src="img/icons/coinsIcon.svg" alt="50 coins" class="video-price-icon">
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="video-card" data-video="2">
+                            <div class="video-preview">
+                                <img src="img/preview2.png" alt="Video 2">
+                            </div>
+                            <div class="video-overlay">
+                                <div class="video-overlay-inner">
+                                    <span class="watch-label">WATCH NOW FOR</span>
+                                    <button class="video-price-btn" type="button">
+                                        <span class="video-price-value">50</span>
+                                        <img src="img/icons/coinsIcon.svg" alt="50 coins" class="video-price-icon">
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="video-card" data-video="3">
+                            <div class="video-preview">
+                                <img src="img/preview3.png" alt="Video 3">
+                            </div>
+                            <div class="video-overlay">
+                                <div class="video-overlay-inner">
+                                    <span class="watch-label">WATCH NOW FOR</span>
+                                    <button class="video-price-btn" type="button">
+                                        <span class="video-price-value">50</span>
+                                        <img src="img/icons/coinsIcon.svg" alt="50 coins" class="video-price-icon">
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="video-card" data-video="4">
+                            <div class="video-preview">
+                                <img src="img/preview4.png" alt="Video 4">
+                            </div>
+                            <div class="video-overlay">
+                                <div class="video-overlay-inner">
+                                    <span class="watch-label">WATCH NOW FOR</span>
+                                    <button class="video-price-btn" type="button">
+                                        <span class="video-price-value">50</span>
+                                        <img src="img/icons/coinsIcon.svg" alt="50 coins" class="video-price-icon">
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="users-text">1,248 users watched today to unlock exclusive content</p>
+                </div>
+                <nav class="bottom-nav">
+                    <div class="nav-item active" data-nav="main">
+                        <i data-lucide="home" class="nav-icon"></i>
+                        <span class="nav-label">Main</span>
+                    </div>
+                    <div class="nav-item" data-nav="trends">
+                        <i data-lucide="compass" class="nav-icon"></i>
+                        <span class="nav-label">Trends</span>
+                    </div>
+                    <div class="nav-item nav-item-center" data-nav="newpost">
+                        <img src="img/icons/newPostIcon.svg" alt="New Post" class="nav-icon nav-icon-large">
+                    </div>
+                    <div class="nav-item" data-nav="inbox">
+                        <i data-lucide="message-square-more" class="nav-icon"></i>
+                        <span class="nav-label">Inbox</span>
+                    </div>
+                    <div class="nav-item" data-nav="profile">
+                        <i data-lucide="user" class="nav-icon"></i>
+                        <span class="nav-label">Profile</span>
+                    </div>
+                </nav>
+            </div>
+        </section>
+
+        <section class="screen" id="video">
+            <div class="video-container">
+                <div class="logo">
+                    <img src="img/logo.png" alt="TitsTok" class="logo-img">
+                </div>
+                <div class="progress-container">
+                    <div class="progress">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+                <div class="video-wrapper">
+                    <video id="videoPlayer" playsinline></video>
+                    <button class="skip-btn" id="skipBtn">Skip video</button>
+                </div>
+                <nav class="bottom-nav">
+                    <div class="nav-item" data-nav="main">
+                        <i data-lucide="home" class="nav-icon"></i>
+                        <span class="nav-label">Main</span>
+                    </div>
+                    <div class="nav-item" data-nav="trends">
+                        <i data-lucide="compass" class="nav-icon"></i>
+                        <span class="nav-label">Trends</span>
+                    </div>
+                    <div class="nav-item nav-item-center" data-nav="newpost">
+                        <img src="img/icons/newPostIcon.svg" alt="New Post" class="nav-icon nav-icon-large">
+                    </div>
+                    <div class="nav-item" data-nav="inbox">
+                        <i data-lucide="message-square-more" class="nav-icon"></i>
+                        <span class="nav-label">Inbox</span>
+                    </div>
+                    <div class="nav-item" data-nav="profile">
+                        <i data-lucide="user" class="nav-icon"></i>
+                        <span class="nav-label">Profile</span>
+                    </div>
+                </nav>
+            </div>
+        </section>
+
+        <section class="screen" id="end">
+            <div class="end-container">
+                <div class="logo">
+                    <img src="img/logo.png" alt="TitsTok" class="logo-img">
+                </div>
+                <div class="end-content">
+                    <img src="img/icons/congratulation.png" alt="Congratulations" class="end-icon">
+                    <p class="end-text">CONGRATS!<br>You've unlocked<br><span class="end-text-accent">ACCESS</span> to<br>exclusive profiles.</p>
+                    <a href="https://google.com" target="_blank" class="btn-end">Meet Singles Now</a>
+                </div>
+                <nav class="bottom-nav">
+                    <div class="nav-item" data-nav="main">
+                        <i data-lucide="home" class="nav-icon"></i>
+                        <span class="nav-label">Main</span>
+                    </div>
+                    <div class="nav-item" data-nav="trends">
+                        <i data-lucide="compass" class="nav-icon"></i>
+                        <span class="nav-label">Trends</span>
+                    </div>
+                    <div class="nav-item nav-item-center" data-nav="newpost">
+                        <img src="img/icons/newPostIcon.svg" alt="New Post" class="nav-icon nav-icon-large">
+                    </div>
+                    <div class="nav-item" data-nav="inbox">
+                        <i data-lucide="message-square-more" class="nav-icon"></i>
+                        <span class="nav-label">Inbox</span>
+                    </div>
+                    <div class="nav-item" data-nav="profile">
+                        <i data-lucide="user" class="nav-icon"></i>
+                        <span class="nav-label">Profile</span>
+                    </div>
+                </nav>
+            </div>
+        </section>
+
+        <section class="screen" id="trends">
+            <div class="page-container">
+                <div class="logo">
+                    <img src="img/logo.png" alt="TitsTok" class="logo-img">
+                </div>
+                <div class="page-content">
+                    <h1 class="page-title">Trends</h1>
+                    <p class="coming-soon-text">Coming Soon</p>
+                    <p class="page-description">Discover trending content and popular videos from our community.</p>
+                </div>
+                <nav class="bottom-nav">
+                    <div class="nav-item" data-nav="main">
+                        <i data-lucide="home" class="nav-icon"></i>
+                        <span class="nav-label">Main</span>
+                    </div>
+                    <div class="nav-item active" data-nav="trends">
+                        <i data-lucide="compass" class="nav-icon"></i>
+                        <span class="nav-label">Trends</span>
+                    </div>
+                    <div class="nav-item nav-item-center" data-nav="newpost">
+                        <img src="img/icons/newPostIcon.svg" alt="New Post" class="nav-icon nav-icon-large">
+                    </div>
+                    <div class="nav-item" data-nav="inbox">
+                        <i data-lucide="message-square-more" class="nav-icon"></i>
+                        <span class="nav-label">Inbox</span>
+                    </div>
+                    <div class="nav-item" data-nav="profile">
+                        <i data-lucide="user" class="nav-icon"></i>
+                        <span class="nav-label">Profile</span>
+                    </div>
+                </nav>
+            </div>
+        </section>
+
+        <section class="screen" id="inbox">
+            <div class="page-container">
+                <div class="logo">
+                    <img src="img/logo.png" alt="TitsTok" class="logo-img">
+                </div>
+                <div class="page-content">
+                    <h1 class="page-title">Inbox</h1>
+                    <p class="coming-soon-text">Coming Soon</p>
+                    <p class="page-description">Your messages and notifications will appear here.</p>
+                </div>
+                <nav class="bottom-nav">
+                    <div class="nav-item" data-nav="main">
+                        <i data-lucide="home" class="nav-icon"></i>
+                        <span class="nav-label">Main</span>
+                    </div>
+                    <div class="nav-item" data-nav="trends">
+                        <i data-lucide="compass" class="nav-icon"></i>
+                        <span class="nav-label">Trends</span>
+                    </div>
+                    <div class="nav-item nav-item-center" data-nav="newpost">
+                        <img src="img/icons/newPostIcon.svg" alt="New Post" class="nav-icon nav-icon-large">
+                    </div>
+                    <div class="nav-item active" data-nav="inbox">
+                        <i data-lucide="message-square-more" class="nav-icon"></i>
+                        <span class="nav-label">Inbox</span>
+                    </div>
+                    <div class="nav-item" data-nav="profile">
+                        <i data-lucide="user" class="nav-icon"></i>
+                        <span class="nav-label">Profile</span>
+                    </div>
+                </nav>
+            </div>
+        </section>
+
+        <section class="screen" id="profile">
+            <div class="page-container">
+                <div class="logo">
+                    <img src="img/logo.png" alt="TitsTok" class="logo-img">
+                </div>
+                <div class="page-content">
+                    <h1 class="page-title">Profile</h1>
+                    <p class="coming-soon-text">Coming Soon</p>
+                    <p class="page-description">Manage your account settings and view your activity.</p>
+                </div>
+                <nav class="bottom-nav">
+                    <div class="nav-item" data-nav="main">
+                        <i data-lucide="home" class="nav-icon"></i>
+                        <span class="nav-label">Main</span>
+                    </div>
+                    <div class="nav-item" data-nav="trends">
+                        <i data-lucide="compass" class="nav-icon"></i>
+                        <span class="nav-label">Trends</span>
+                    </div>
+                    <div class="nav-item nav-item-center" data-nav="newpost">
+                        <img src="img/icons/newPostIcon.svg" alt="New Post" class="nav-icon nav-icon-large">
+                    </div>
+                    <div class="nav-item" data-nav="inbox">
+                        <i data-lucide="message-square-more" class="nav-icon"></i>
+                        <span class="nav-label">Inbox</span>
+                    </div>
+                    <div class="nav-item active" data-nav="profile">
+                        <i data-lucide="user" class="nav-icon"></i>
+                        <span class="nav-label">Profile</span>
+                    </div>
+                </nav>
+            </div>
+        </section>
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js', { scope: './' })
+                    .then((registration) => {
+                        console.log('SW registered:', registration);
+                    })
+                    .catch((registrationError) => {
+                        console.log('SW registration failed:', registrationError);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
+
